@@ -1,0 +1,409 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   RAYBUILD GROUP — UNIFIED DESIGN SYSTEM
+   ========================================================= */
+
+:root {
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Core Neutral Palette */
+  --ink: #0f172a;
+  --ink-soft: #1e293b;
+  --muted: #475569;
+  --muted-light: #64748b;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --surface: #f8fafc;
+  --surface-dark: #0b1117;
+  --white: #ffffff;
+
+  /* Division 01: Raybuild Solar */
+  --solar: #f59e0b;
+  --solar-deep: #d97706;
+  --solar-orange: #ea580c;
+  --solar-light: #fffbeb;
+  --solar-soft: #fffdf5;
+
+  /* Division 02: Raybuild Construction */
+  --construction: #1e3a5f;
+  --construction-dark: #0f1e2e;
+  --construction-blue: #0284c7;
+  --construction-light: #f0f6fa;
+
+  /* Semantic UI */
+  --success: #15803d;
+  --danger: #b91c1c;
+
+  /* Elevation */
+  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.09);
+  --shadow-lg: 0 24px 56px rgba(15, 23, 42, 0.14);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans), "DM Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display), "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--solar);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* =========================================================
+   LAYOUT CONTAINER
+   ========================================================= */
+
+.container {
+  width: min(1200px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+/* =========================================================
+   UNIFIED EYEBROW & BUTTONS
+   ========================================================= */
+
+.eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--solar-deep);
+}
+
+.eyebrow-construction {
+  color: var(--construction-blue);
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 11px 22px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-family: var(--font-display), "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    transform 0.18s var(--ease),
+    box-shadow 0.2s var(--ease),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 80%
+  );
+  transform: translateX(-125%);
+  transition: transform 0.55s var(--ease);
+  pointer-events: none;
+}
+
+.btn:hover::after {
+  transform: translateX(125%);
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #1e293b;
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.22);
+}
+
+.btn-solar {
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(234, 88, 12, 0.26);
+}
+
+.btn-solar:hover:not(:disabled) {
+  box-shadow: 0 14px 30px rgba(234, 88, 12, 0.34);
+}
+
+.btn-construction {
+  background: linear-gradient(135deg, #1e3a5f 0%, #0284c7 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(2, 132, 199, 0.24);
+}
+
+.btn-construction:hover:not(:disabled) {
+  box-shadow: 0 14px 30px rgba(2, 132, 199, 0.32);
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: var(--surface);
+}
+
+.btn-light {
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.btn-light:hover:not(:disabled) {
+  background: #f8fafc;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================================================
+   SECTIONS & PROSE
+   ========================================================= */
+
+.section {
+  position: relative;
+  padding: 84px 0;
+}
+
+.section-muted {
+  background: var(--surface);
+}
+
+.prose {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+/* =========================================================
+   AMBIENT BACKGROUND ANIMATIONS (COMPOSITOR-ONLY)
+   ========================================================= */
+
+@keyframes ambientDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(-24px, 18px, 0) scale(1.08);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(16px, -12px, 0) scale(1.02);
+    opacity: 0.6;
+  }
+}
+
+.animate-ambient {
+  animation: ambientDrift 12s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-architectural-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* =========================================================
+   FORM INPUTS
+   ========================================================= */
+
+.rb-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.4;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.rb-input::placeholder {
+  color: #94a3b8;
+}
+
+.rb-input:hover:not(:disabled) {
+  border-color: #94a3b8;
+}
+
+.rb-input:focus {
+  outline: none;
+  border-color: var(--solar);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16);
+}
+
+.rb-input-construction:focus {
+  border-color: var(--construction-blue);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+}
+
+.rb-input-group:focus {
+  border-color: #0f172a;
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.12);
+}
+
+/* =========================================================
+   POPUP BACKDROP
+   ========================================================= */
+
+.popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(11, 17, 23, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* =========================================================
+   RESPONSIVE REFINEMENTS
+   ========================================================= */
+
+@media (max-width: 640px) {
+  .container {
+    width: min(100% - 28px, 1200px);
+  }
+
+  .section {
+    padding: 60px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-ambient {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

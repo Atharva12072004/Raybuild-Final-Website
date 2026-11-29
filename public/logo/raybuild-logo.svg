@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 80" fill="none">
+  <rect width="72" height="72" x="4" y="4" rx="16" fill="#0F172A"/>
+  <path d="M22 57V21H40C48.6 21 54 25.6 54 33C54 38.6 50.8 42.6 45.4 44.3L55.5 57H45.2L36.2 45.1H30.8V57H22ZM30.8 38.1H39.1C43 38.1 45 36.2 45 33.1C45 29.9 43 28.2 39.1 28.2H30.8V38.1Z" fill="#FFFFFF"/>
+  <path d="M36.5 45.1L45.6 57H55.5L45.6 45.1H36.5Z" fill="#F59E0B"/>
+  <rect x="22" y="21" width="8.8" height="7.2" fill="#F59E0B"/>
+  <text x="92" y="45" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="2" fill="#0F172A">RAYBUILD</text>
+  <text x="94" y="65" font-family="DM Sans, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="4.5" fill="#475569">GROUP</text>
+</svg>
